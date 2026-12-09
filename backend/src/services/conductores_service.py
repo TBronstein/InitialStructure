@@ -23,6 +23,10 @@ class ConductoresService:
     def create(self, dto: CreateConductoresDTO) -> ConductoresResponseDTO:
         # TODO:
         #   1. Normalizar la licencia: sin espacios ni guiones y en mayúsculas.
+        licencia = dto.licencia.replace(" ", "").replace("-", "").upper()
         #   2. Si ya existe un conductor con esa licencia -> ConflictError (409).
+        if self.repo.get_by_licencia(licencia) is not None:
+            raise ConflictError(f"Ya existe un conductor con la licencia {licencia}")
         #   3. Crearlo con el repository y devolver el DTO (to_conductores_response).
-        raise NotImplementedError()
+        conductor = self.repo.create(nombre=dto.nombre, licencia=licencia)
+        return to_conductores_response(conductor)
