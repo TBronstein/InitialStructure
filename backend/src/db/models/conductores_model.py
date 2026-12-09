@@ -9,5 +9,5 @@ class Conductores(Base):
     id = Column(Integer, primary_key=True)
     nombre = Column(String, nullable=False)
     licencia = Column(String, unique=True, nullable=False)
-    calificacion = Column(Numeric(3, 2), nullable=False, default=0)
+    calificacion_promedio = Column(Numeric(3, 2), nullable=False, default=0)
     disponible = Column(Boolean, nullable=False, default=True)
